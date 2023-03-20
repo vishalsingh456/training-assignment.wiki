@@ -58,7 +58,63 @@ The commit command with -m option provide us the advantage to write the commit m
      4. git commit -am "commit message"
 We can also use the -am option for already staged files. This command will immediately make a commit for already staged files with a commit message.
 
-**Stages of a file - Untracked, Staged, Tracked & Modified/Dirty:**
+
+**4. Stages of a file:**  In git we have basically four stages they are
+* Untracked
+* Tracked
+* Staged
+* Modified/Dirty
+
+These stages are used to keep a track of file. If we have added any new file then it can be considered as **Untracked.** If we have commit a file but not added in the working directory then it is known as **Tracked.** In **stage** the file is ready to be committed and is placed in the staging area waiting for the next commit. At last if a file is changed but not yet staged then it is known as **Modified or Dirty**
+
+![image](https://user-images.githubusercontent.com/62072174/226299939-90aa37c7-f356-4c04-a5cb-9f259a718ea8.png)
+
+**5. gitignore:** It is file containing names of other files which can be ignored by git while pushing file to the repository or while adding file to the stage area. This is basically done because sometime we don't want to push some specific files in git. For example if we are working on react-js then we never track node module folder. Therefore it is added in gitignore file.
+
+**6. Diffing:**  Diffing is a function that takes two input data sets and outputs the changes between them. git diff is a multi-use Git command that when executed runs a diff function on Git data sources. Basically it gives us the details of update in new file in compare with last staged file. git diff
+
+**7. Branching:** A branch is a version of the repository that diverges from the main working project. It is a feature available in most modern version control systems. A Git project can have more than one branch.
+
+![image](https://user-images.githubusercontent.com/62072174/226340044-4307054f-90d1-4a00-9f0e-0bd1f23633d4.png)
+
+There are few basic commands for branching. 
+
+     1. git branch
+     2. git branch --list
+Both command is used for to see all branches of that repository.
+
+     3. git branch <branch name>
+By using this command user can create a new branch in present repository.
+
+     4. git branch -d <branch name>
+This command will delete the branch having the name specified above.
+
+     5. git branch -D <branch name>
+This command will delete the branch forcefully irrespective of the staging area.
+
+     6. git branch <old branch name> <new branch name>
+This command will change the branch name. we have to provide old branch name followed by new branch name.
+
+     7. git branch checkout <branch name>
+This command will change the branch. For example if we want to change the current branch then we can use this command.
+
+**8. Log command:** In git we can see all the commits using **`git log`** command. The output contains following part
+
+* A commit hash
+* Commit Author metadata
+* Commit Date metadata
+* Commit title/message
+
+with this we can also use many options with `git log`, they are `git log --online`  `git log --start`  `git log --patch`  `git log --graph`
+
+
+**9.  Checkout, Reset and Revert:** 
+
+
+
+
+
+     
 
 
 

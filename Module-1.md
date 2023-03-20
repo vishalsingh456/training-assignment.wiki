@@ -1,1 +1,1 @@
-Welcome to the training-assignment wiki!
+# Configuration - Git config

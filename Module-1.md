@@ -29,7 +29,15 @@ By Using this command we can see all configuration file destination.
      6. git config user.name
 By using the above command we can set the user name. This user name will be displayed in the commit section. That which user has committed this particular code. This command can used as **git config --global user.name "vishal singh"**
 
-**2. Repository:** 
+**2. Repository:** Git repository can be considered as a directory which contains all the files. Repository is used to differentiate the different versions of a project. A VCS or the version control system is used to create these versions and store them in a specific place termed a repository. For example we have an up and running website, then we cannot make changes directly to that repository so, here we can differentiate the repository as production and development. 
+Basic commands are:
+
+     1. git init .
+In the above command we are initializing the current directory as a empty git repository. Dot is used for current directory instead of dot we can also specify the path of any directory for initialization. 
+
+     2. git clone https://github.com/vishalsingh456/training-assignment.git
+By using above command we can clone any repository in our local workspace (local system).
+
 
 
 

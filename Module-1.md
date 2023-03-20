@@ -52,9 +52,13 @@ Above command will commit the changes and generate a commit-id. The commit comma
      2. git commit -a 
 The commit command also provides -a option to specify some commits. It is used to commit the snapshots of all changes. This option only consider already added files in Git. It will not commit the newly created files.
 
-     3. git commit -m
+     3. git commit -m "commit message"
+The commit command with -m option provide us the advantage to write the commit message in command line (terminal) only. We can specify our message along with command in double inverted commas. 
 
+     4. git commit -am "commit message"
+We can also use the -am option for already staged files. This command will immediately make a commit for already staged files with a commit message.
 
+**Stages of a file - Untracked, Staged, Tracked & Modified/Dirty:**
 
 
 

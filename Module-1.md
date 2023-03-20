@@ -36,8 +36,23 @@ Basic commands are:
 In the above command we are initializing the current directory as a empty git repository. Dot is used for current directory instead of dot we can also specify the path of any directory for initialization. 
 
      2. git clone https://github.com/vishalsingh456/training-assignment.git
-By using above command we can clone any repository in our local workspace (local system).
+By using above command we can clone any repository in our local workspace (local system). 
 
+     3. git add
+The git add command is used to add file contents to the Staging Area.
+
+
+**3. commit:** git commit is used to record the changes in the repository. It is the next command after the git add. Every commit contains the index data and the commit message. Every commit forms a parent-child relationship. When we add a file in Git, it will take place in the staging area. A commit command is used to fetch updates from the staging area to the repository.
+
+Basic commands are:
+
+     1. git commit
+Above command will commit the changes and generate a commit-id. The commit command without any argument will open the default text editor and ask for the commit message. We can specify our commit message in this text editor and save the file to commit the changes.
+
+     2. git commit -a 
+The commit command also provides -a option to specify some commits. It is used to commit the snapshots of all changes. This option only consider already added files in Git. It will not commit the newly created files.
+
+     3. git commit -m
 
 
 

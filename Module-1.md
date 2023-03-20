@@ -29,7 +29,7 @@ By Using this command we can see all configuration file destination.
      6. git config user.name
 By using the above command we can set the user name. This user name will be displayed in the commit section. That which user has committed this particular code. This command can used as **git config --global user.name "vishal singh"**
 
-**2. Repository: ** 
+**2. Repository:** 
 
 
 

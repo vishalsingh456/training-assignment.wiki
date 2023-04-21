@@ -1,1 +1,1 @@
-demo
+# SQL BASIC COMMANDS

@@ -206,4 +206,25 @@ COMMIT;
 This command is used to undo changes made to the database since the last commit in MySQL.
 
 Syntax:
+In most database management systems, the syntax for rolling back a transaction is similar. Here's an example of how to use the rollback command in MySQL:
+
+```
+ROLLBACK;
+```
+
+This statement will undo all the changes made by the current transaction and restore the database to the state it was in before the transaction began.
+
+### Transaction Management
+
+To ensure that transactions are executed properly and that rollbacks can be performed when necessary, it's important to properly manage transactions in your database system. Here are some best practices for managing transactions:
+
+1. Begin a transaction as soon as you're ready to perform a series of related database operations.
+
+2. Commit the transaction as soon as all the operations have been successfully completed.
+
+3. Use savepoints to create restore points within a transaction in case you need to roll back to a previous point.
+
+4. Roll back a transaction as soon as an error or other issue is encountered.
+
+5. Use the appropriate level of isolation to ensure that transactions don't interfere with each other.
 

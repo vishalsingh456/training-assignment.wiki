@@ -228,3 +228,25 @@ To ensure that transactions are executed properly and that rollbacks can be perf
 
 5. Use the appropriate level of isolation to ensure that transactions don't interfere with each other.
 
+
+# Normalization
+Normalization is the process of organizing data in a database to eliminate redundancy and improve data integrity.
+It involves dividing large tables into smaller ones and defining relationships between them.
+It is a technique used to eliminate data anomalies and improve database efficiency.
+Most commonly used levels of normalization are:
+
+# 1NF (First Normal Form)
+A table is said to be in 1NF if it contains only atomic values and has no repeating groups.
+This means that each column in the table contains only one value, and there are no duplicate rows.
+
+# 2NF (Second Normal Form)
+A table is said to be in 2NF if it is in 1NF and all non-key columns are fully dependent on the primary key.
+This means that each non-key column should depend on the entire primary key, not just a part of it.
+
+# 3NF (Third Normal Form)
+A table is said to be in 3NF if it is in 2NF and all non-key columns are independent of each other.
+This means that each non-key column should depend only on the primary key, not on any other non-key columns.
+
+# BCNF (Boyce-Codd Normal Form)
+A table is in BCNF if and only if every determinant in the table is a candidate key and it is already in 3NF.
+In other words, every non-trivial functional dependency in the table is a dependency on a candidate key.

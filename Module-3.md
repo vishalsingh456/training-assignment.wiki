@@ -14,13 +14,13 @@ This command is used to create a new database in MySQL.
 
 Syntax:
 
-```
-sql CREATE DATABASE database_name;
+```sql
+ CREATE DATABASE database_name;
 ```
 
 Example:
 
-```
+```sql
 CREATE DATABASE school;
 ```
 
@@ -30,7 +30,7 @@ This command is used to create a new table in MySQL.
 
 Syntax:
 
-```
+```sql
 CREATE TABLE table_name (
    column1 datatype,
    column2 datatype,
@@ -41,7 +41,7 @@ CREATE TABLE table_name (
 
 Example:
 
-```
+```sql
 CREATE TABLE students (
    id INT PRIMARY KEY,
    name VARCHAR(50),
@@ -56,14 +56,14 @@ This command is used to modify the structure of a table in MySQL.
 
 Syntax:
 
-```
+```sql
 ALTER TABLE table_name
 ADD column_name datatype;
 ```
 
 Example:
 
-```
+```sql
 ALTER TABLE students
 ADD address VARCHAR(100);
 ```
@@ -74,13 +74,13 @@ This command is used to delete a table in MySQL.
 
 Syntax:
 
-```
+```sql
 DROP TABLE table_name;
 ```
 
 Example:
 
-```
+```sql
 DROP TABLE students;
 ```
 
@@ -94,14 +94,14 @@ This command is used to insert data into a table in MySQL.
 
 Syntax:
 
-```
+```sql
 INSERT INTO table_name (column1, column2, column3, ...)
 VALUES (value1, value2, value3, ...);
 ```
 
 Example:
 
-```
+```sql
 INSERT INTO students (id, name, age, email)
 VALUES (1, 'John', 22, 'john@example.com');
 ```
@@ -112,7 +112,7 @@ This command is used to modify data in a table in MySQL.
 
 Syntax:
 
-```
+```sql
 UPDATE table_name
 SET column1 = value1, column2 = value2, ...
 WHERE condition;
@@ -120,7 +120,7 @@ WHERE condition;
 
 Example:
 
-```
+```sql
 UPDATE students
 SET email = 'john.doe@example.com'
 WHERE id = 1;
@@ -132,14 +132,14 @@ This command is used to delete data from a table in MySQL.
 
 Syntax:
 
-```
+```sql
 DELETE FROM table_name
 WHERE condition;
 ```
 
 Example:
 
-```
+```sql
 DELETE FROM students
 WHERE id = 1;
 ```
@@ -154,13 +154,13 @@ This command is used to grant privileges to a user or a group of users in MySQL.
 
 Syntax:
 
-```
+```sql
 GRANT privilege_type ON database_name.table_name TO user_name;
 ```
 
 Example:
 
-```
+```sql
 GRANT SELECT, INSERT ON school.students TO user1;
 ```
 
@@ -170,13 +170,13 @@ This command is used to revoke privileges from a user or a group of users in MyS
 
 Syntax:
 
-```
+```sql
 REVOKE privilege_type ON database_name.table_name FROM user_name;
 ```
 
 Example:
 
-```
+```sql
 REVOKE SELECT ON school.students FROM user1;
 ```
 
@@ -190,13 +190,13 @@ This command is used to save changes made to the database since the last commit 
 
 Syntax:
 
-```
+```sql
 COMMIT;
 ```
 
 Example:
 
-```
+```sql
 UPDATE students
 SET age = 23
 WHERE id = 2;
@@ -210,7 +210,7 @@ This command is used to undo changes made to the database since the last commit 
 Syntax:
 In most database management systems, the syntax for rolling back a transaction is similar. Here's an example of how to use the rollback command in MySQL:
 
-```
+```sql
 ROLLBACK;
 ```
 

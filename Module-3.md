@@ -8,7 +8,7 @@ MySQL is a popular open-source relational database management system (RDBMS) tha
 
 DDL commands are used to define the structure of a database, tables, and indexes.
 
-1. CREATE DATABASE:
+```sql 1. CREATE DATABASE:
 
 This command is used to create a new database in MySQL.
 

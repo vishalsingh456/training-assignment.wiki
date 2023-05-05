@@ -1,7 +1,5 @@
 Functional programming is a programming paradigm that emphasizes the use of functions to solve problems. JavaScript is a popular language for functional programming due to its ability to support functions as first-class citizens. This means that functions can be assigned to variables, passed as arguments to other functions, and returned as values from functions.
 
-### Features of Functional Programming in JavaScript
-
 Functional programming in JavaScript is characterized by several key features:
 
 1. Immutability: Functions should not modify their arguments or any other state outside of their own scope. Instead, they should return new data structures that represent the result of their computation.

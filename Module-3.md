@@ -2,6 +2,8 @@
 
 MySQL is a popular open-source relational database management system (RDBMS) that uses Structured Query Language (SQL) to manage and manipulate data. MySQL is widely used in web applications, data warehousing, and other applications where data management is critical. In this wiki, we will explore the various SQL commands used in MySQL.
 
+![image](https://user-images.githubusercontent.com/62072174/236385287-ff2bbfee-c86d-466f-bbf8-44b02b3b1b74.png)
+
 # Data Definition Language (DDL) in MySQL:
 
 DDL commands are used to define the structure of a database, tables, and indexes.

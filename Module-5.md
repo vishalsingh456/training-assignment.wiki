@@ -26,5 +26,5 @@ To use Jolt in your Java project, you need to include the Jolt library as a depe
 6. modify-default-beta
 7. modify-overwrite-beta
 
-#### 1. Shift:-
+#### 1. Shift :- It is used for changing the values, structure of the a JSON keeping the values contained in the same JSON.
 

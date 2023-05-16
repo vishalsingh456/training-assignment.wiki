@@ -614,11 +614,104 @@ Output JSON
 Example of RHS :-
 
 Input JSON
+```json
+{
+  "products": [
+    {
+      "code": "PROD-A",
+      "value": 10
+    },
+    {
+      "code": "PROD-B",
+      "value": 20
+    }
+  ]
+}
+```
 
+Jolt Specification
 
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "products": {                     
+        "*": {                          
+          "code": "products[#2].&",     
 
+          "value": "products[#2].price" 
+        }
+      }
+    }
+  }
+]
 
+```
 
+Output JSON
+
+```json
+{
+  "products": [
+    {
+      "code": "PROD-A",
+      "value": 10
+    },
+    {
+      "code": "PROD-B",
+      "value": 20
+    }
+  ]
+}
+```
+
+#### | (pipe) Wildcard :-
+
+It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
+
+For Example :-
+Input JSON
+
+```json
+{
+  "customer": {
+    "fullName": "Customer Example",
+    "email": "customer-example@email.com"
+  },
+  "broker": {
+    "brokerName": "demo",
+    "email": "demo@email.com"
+  }
+}
+```
+
+Jolt Specification
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "*": {
+        "fullName|brokerName": "customer.name",
+        "email": "customer.&"
+      }
+    }
+  }
+]
+
+```
+
+Output JSON
+
+```json
+{
+  "customer" : {
+    "name" : [ "Customer Example", "demo" ],
+    "email" : [ "customer-example@email.com", "demo@email.com" ]
+  }
+}
+```
 
 
 

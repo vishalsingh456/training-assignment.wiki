@@ -478,7 +478,142 @@ where "fieldPrefix*" represents the common prefix of the fields you want to matc
 
 You can use the wildcard in combination with other Jolt operations to perform more complex transformations on fields that share common patterns in their names.
 
-#### 3. @ AtTheRate Wildcard :-
+#### 3. @ Wildcard :-
+
+In Jolt, the `@` symbol can be used as a wildcard in the "RHS" (right-hand side) of a Jolt specification to reference the value of a key in the input JSON. It allows you to access the value of a key and use it in a transformation rule. Here's an example of using the `@` wildcard in the "RHS" of a Jolt specification:
+
+Input JSON:
+```json
+{
+  "name": "John",
+  "age": 30,
+  "city": "New York"
+}
+```
+
+Jolt Specification:
+```json
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "name": "=concat('hello ',@(1,name))"
+    }
+  }
+]
+```
+
+Output JSON:
+```json
+{
+  "name" : "hello John",
+  "age" : 30,
+  "city" : "New York"
+}
+
+```
+
+In this example, the input JSON contains three keys: "name", "age", and "city". We want to modify the value of the "name" field to include the name of the person and their age. The Jolt specification includes a single "modify-overwrite-beta" operation that specifies the new value for the "name" field using the `@` wildcard. The `@` wildcard is used to reference the value of the "name" key in the input JSON, and the `@age` wildcard is used to reference the value of the "age" key. As a result, the output JSON includes the modified value of the "name" field.
+
+The Jolt specification using the `@` wildcard follows this structure:
+```json
+{
+  "operation": "modify-overwrite-beta",
+  "spec": {
+    "field": "@(level, key)"
+  }
+}
+```
+In this example, `"field"` represents the field that you want to modify or add, `"New value"` represents the new value for the field, and `"@key"` represents the wildcard that references the value of a specific key in the input JSON.
+
+The `@` wildcard is useful when you want to modify the value of a field based on the value of another field or perform calculations based on the values of different fields. It allows you to reference the values of specific keys and use them in your transformation rules.
+
+
+#### 4. $ Wildcard :-
+It can only be used in left hand side(LHS). It is used to create a list of keys we have in our JSON object.
+
+For Example:-
+
+Input JSON
+```json
+{
+  "name": "vishal singh",
+  "age": 21,
+  "number": "9752982098"
+}
+```
+Jolt Specification
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "*": {
+        "$": "keys"
+      }
+    }
+  }
+]
+
+```
+
+Output JSON
+
+```json
+{
+  "keys" : [ "name", "age", "number" ]
+}
+
+```
+
+
+#### 5. \# Wildcard :-
+
+If used in LHS, it has the function of entering values ​​manually in the output JSON.
+
+In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
+
+Example of LHS :-
+
+Input JSON 
+```json
+{
+  "product": {
+    "name": "Product Example",
+    "value": 10,
+    "weight": 25
+  }
+}
+```
+
+Jolt Specification
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "#default value": "product.keys"
+      }
+    }
+  }
+]
+
+```
+
+Output JSON
+
+```json
+{
+  "product" : {
+    "keys" : "default value"
+  }
+}
+```
+
+Example of RHS :-
+
+Input JSON
 
 
 

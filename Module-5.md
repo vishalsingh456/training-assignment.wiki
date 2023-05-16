@@ -26,5 +26,135 @@ To use Jolt in your Java project, you need to include the Jolt library as a depe
 6. modify-default-beta
 7. modify-overwrite-beta
 
-#### 1. Shift :- It is used for changing the values, structure of the a JSON keeping the values contained in the same JSON.
+#### 1. Shift :- 
+Changes the structure of a JSON, keeping the values contained in that same JSON file. Its use consists in navigating the JSON structure to the field or object that we want to get its value and then inform where this value should be placed in the new JSON that we want.
+
+For example:
+
+Input JSON
+```JSON
+{
+  "customerName": "vishal singh",
+  "customerEmail": "vishalsin66@gmail.com"
+}
+```
+
+Jolt Spec
+```JSON
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "customerName": "customer.Name",
+      "customerEmail": "customer.Email"
+    }
+  }
+]
+
+```
+
+Output :-
+```JSON
+{
+  "customer" : {
+    "Name" : "vishal singh",
+    "Email" : "vishalsin66@gmail.com"
+  }
+}
+```
+
+#### 2. default :-
+In Jolt, a "default" operation is used to set a default value for a field if it is missing or null in the input JSON. It ensures that the output JSON always contains a specified field, even if it is not present in the input. Here's an example of using the "default" operation in Jolt:
+
+Input JSON:
+```json
+{
+  "name": "John Doe",
+  "age": 30
+}
+```
+
+Jolt Specification:
+```json
+[
+  {
+    "operation": "default",
+    "spec": {
+      "city": "Unknown"
+    }
+  }
+]
+```
+
+Output JSON:
+```json
+{
+  "name": "John Doe",
+  "age": 30,
+  "city": "Unknown"
+}
+```
+
+In this example, the input JSON contains the fields "name" and "age". We want to ensure that the output JSON always contains the "city" field, even if it is not present in the input. The Jolt specification includes a single "default" operation that sets the default value of "city" to "Unknown". Since the input JSON does not have the "city" field, the output JSON includes the "city" field with the default value.
+
+The Jolt specification for the "default" operation follows this structure:
+```json
+{
+  "operation": "default",
+  "spec": {
+    "field": "defaultValue"
+  }
+}
+```
+where "field" represents the field name that should have a default value, and "defaultValue" is the value assigned to the field if it is missing or null in the input JSON.
+
+You can define multiple "default" operations in a Jolt specification to set default values for different fields in your JSON transformation.
+
+
+#### 3. remove :-
+In Jolt, the "remove" operation is used to remove a field or a set of fields from the input JSON. It allows you to selectively exclude specific fields from the output JSON. Here's an example of using the "remove" operation in Jolt:
+
+Input JSON:
+```json
+{
+  "name": "John Doe",
+  "age": 30,
+  "city": "New York"
+}
+```
+
+Jolt Specification:
+```json
+[
+  {
+    "operation": "remove",
+    "spec": {
+      "city": ""
+    }
+  }
+]
+```
+
+Output JSON:
+```json
+{
+  "name": "John Doe",
+  "age": 30
+}
+```
+
+In this example, the input JSON contains the fields "name", "age", and "city". We want to remove the "city" field from the output JSON. The Jolt specification includes a single "remove" operation that specifies the "city" field to be removed. As a result, the "city" field is excluded from the output JSON.
+
+The Jolt specification for the "remove" operation follows this structure:
+```json
+{
+  "operation": "remove",
+  "spec": {
+    "field": ""
+  }
+}
+```
+where "field" represents the field name to be removed from the input JSON. In the example, the value for "field" is an empty string ("") to indicate the removal of the "city" field.
+
+You can include multiple "remove" operations in a Jolt specification to remove multiple fields from your JSON transformation.
 

@@ -64,7 +64,7 @@ Output :-
 ```
 
 #### 2. default :-
-In Jolt, a "default" operation is used to set a default value for a field if it is missing or null in the input JSON. It ensures that the output JSON always contains a specified field, even if it is not present in the input. Here's an example of using the "default" operation in Jolt:
+In Jolt, a "default" operation is used to set a default value for a field if it is missing or null in the input JSON. It ensures that the output JSON always contains a specified field, even if it is not present in the input. In this we cannot apply any functions. Here's an example of using the "default" operation in Jolt:
 
 Input JSON:
 ```json
@@ -157,4 +157,333 @@ The Jolt specification for the "remove" operation follows this structure:
 where "field" represents the field name to be removed from the input JSON. In the example, the value for "field" is an empty string ("") to indicate the removal of the "city" field.
 
 You can include multiple "remove" operations in a Jolt specification to remove multiple fields from your JSON transformation.
+
+#### 4. sort :-
+
+In Jolt, the "sort" operation is used to sort the elements of an array based on a specified field or fields. It allows you to reorder the elements within an array in a desired sequence. Here's an example of using the "sort" operation in Jolt:
+
+Input JSON:
+```json
+{
+  "students": [
+    {
+      "name": "John",
+      "age": 20
+    },
+    {
+      "name": "Alice",
+      "age": 18
+    },
+    {
+      "name": "Bob",
+      "age": 22
+    }
+  ]
+}
+```
+
+Jolt Specification:
+```json
+[
+  {
+    "operation": "sort"
+  }
+]
+```
+
+Output JSON:
+```json
+{
+  "students" : [ {
+    "age" : 20,
+    "name" : "John"
+  }, {
+    "agejwygfwrrf" : 18,
+    "name" : "Alice"
+  }, {
+    "age" : 22,
+    "name" : "Bob"
+  } ]
+}
+```
+
+In this example, the input JSON contains an array of "students" with each student having "name" and "age" fields. We want to sort the students in descending order based on their "age". The Jolt specification includes a single "sort" operation that specifies the "students" array to be sorted. The "order" field is set to "DESC" to indicate descending order, and the "by" field is set to "age" to specify that the sorting should be based on the "age" field.
+
+The Jolt specification for the "sort" operation follows this structure:
+```json
+{
+  "operation": "sort",
+}
+```
+where "arrayField" represents the array to be sorted, "order" specifies the sorting order as "ASC" (ascending) or "DESC" (descending), and "by" specifies the field(s) to sort by.
+
+You can use the "sort" operation with multiple fields and specify different orders to achieve complex sorting requirements in your Jolt transformation.
+
+
+#### 5. cardinality :-
+In Jolt, the "cardinality" operation is used to determine the number of unique elements in an array field. It allows you to compute the distinct count of elements within an array. Here's an example of using the "cardinality" operation in Jolt:
+
+Input JSON:
+```json
+{
+  "products": {
+    "name": "Product A",
+    "id": "123-A",
+    "value": 10
+  }
+}
+```
+
+Jolt Specification:
+```json
+[
+  {
+    "operation": "cardinality",
+    "spec": {
+      "products": "MANY"
+    }
+  }
+]
+```
+
+Output JSON:
+```json
+{
+  "products": [
+    {
+      "name": "Product A",
+      "id": "123-A",
+      "value": 10
+    }
+  ]
+}
+```
+
+In this example, the input JSON contains an array field called "numbers" with duplicate values. We want to determine the distinct count of numbers in the array. The Jolt specification includes a single "cardinality" operation that specifies the "numbers" array. The output JSON provides the distinct count of numbers within the array.
+
+The Jolt specification for the "cardinality" operation follows this structure:
+```json
+{
+  "operation": "cardinality",
+  "spec": {
+    "arrayField": "distinctCount"
+  }
+}
+```
+where "arrayField" represents the array field for which you want to calculate the distinct count.
+
+You can include multiple "cardinality" operations in a Jolt specification to calculate the distinct count of multiple array fields or combine it with other Jolt operations for more complex transformations. `MANY` `ONE`.
+
+
+#### 6. modify-default-beta :-
+Certainly! In Jolt, the "modify-overwrite-beta" operation is used to modify or overwrite the value of a field in the input JSON with a new value. It allows you to update specific fields or add new fields to the output JSON. Here's an example of using the "modify-overwrite-beta" operation in Jolt:
+
+Input JSON:
+```json
+{
+  "name": "John",
+  "age": 30,
+  "city": "New York"
+}
+```
+
+Jolt Specification:
+```json
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "name": "John Doe",
+      "city": "San Francisco",
+      "country": "USA"
+    }
+  }
+]
+```
+
+Output JSON:
+```json
+{
+  "name": "John Doe",
+  "age": 30,
+  "city": "San Francisco",
+  "country": "USA"
+}
+```
+
+In this example, the input JSON contains the fields "name", "age", and "city". We want to modify the value of the "name" field to "John Doe", update the "city" field to "San Francisco", and add a new "country" field with the value "USA". The Jolt specification includes a single "modify-overwrite-beta" operation that specifies the field modifications and additions. As a result, the output JSON reflects the updated and new field values.
+
+The Jolt specification for the "modify-overwrite-beta" operation follows this structure:
+```json
+{
+  "operation": "modify-overwrite-beta",
+  "spec": {
+    "field1": "newValue1",
+    "field2": "newValue2",
+    ...
+  }
+}
+```
+where "field1", "field2", etc., represent the fields you want to modify or add, and "newValue1", "newValue2", etc., represent the new values for those fields.
+
+You can include multiple "modify-overwrite-beta" operations in a Jolt specification to perform multiple updates or additions to the JSON structure.
+
+#### 7. modify-default-beta :-
+This is same as default operation the only difference is that here we can apply functions as well. For example
+
+Input JSON
+```json
+{
+  "name": "John",
+  "age": 30,
+  "city": "New York"
+}
+```
+Output JSON
+```json
+[
+  {
+    "operation": "modify-default-beta",
+    "spec": {
+      "name": "=toLower(@(1,name))",
+      "city": "San Francisco",
+      "country": "=toLower(@(1,city))"
+    }
+  }
+]
+```
+## Wildcard
+
+1. &
+2. \* (asterisk)
+3. @
+4. $
+5. \#
+6. | (pipe)
+
+
+#### 1. & Ampersand wildcard :-
+
+In Jolt, the "&" wildcard is used to group multiple operations together within a single Jolt specification. It allows you to apply multiple transformations to the same field or set of fields in a concise manner. Here's an example of using the "&" wildcard in Jolt:
+
+Input JSON:
+```json
+{
+  "person": {
+    "name": "John",
+    "age": 30
+  }
+}
+```
+
+Jolt Specification:
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "person": {
+        "name": "&",
+        "age": "&"
+      }
+    }
+  }
+]
+```
+
+Output JSON:
+```json
+{
+  "name": "John",
+  "age": 30
+}
+```
+
+In this example, the input JSON has a nested "person" object with "name" and "age" fields. We want to extract these fields and place them directly in the output JSON without the "person" wrapper. The Jolt specification includes a single "shift" operation that uses the "&" wildcard to group the transformations. As a result, the output JSON contains the "name" and "age" fields at the top level.
+
+The Jolt specification with the "&" wildcard follows this structure:
+```json
+{
+  "operation": "shift",
+  "spec": {
+    "field1": "&",
+    "field2": "&"
+  }
+}
+```
+where "field1", "field2", etc., represent the fields you want to extract or transform, and "&" is used as the wildcard to group multiple operations on the same field(s).
+
+You can include multiple fields and operations using the "&" wildcard in a Jolt specification to perform various transformations on different fields while keeping the transformations concise and grouped together.
+
+
+#### 2. \* Asterisk Wildcard :-
+In Jolt, the wildcard character (*) can be used as part of the field name in Jolt specifications to match multiple fields with similar patterns. It allows you to perform transformations on fields that share a common prefix or suffix. `It can be used in LHS only.` . Here's an example of using the wildcard in Jolt:
+
+Input JSON:
+```json
+{
+  "person1_name": "John",
+  "person1_age": 30,
+  "person2_name": "Alice",
+  "person2_age": 25
+}
+```
+
+Jolt Specification:
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "*name": "&.name",
+      "*age": "&.age"
+    }
+  }
+]
+```
+
+Output JSON:
+```json
+{
+  "person1_name" : {
+    "name" : "John"
+  },
+  "person1_age" : {
+    "age" : 30
+  },
+  "person2_name" : {
+    "name" : "Alice"
+  },
+  "person2_age" : {
+    "age" : 25
+  }
+}
+```
+
+In this example, the input JSON contains fields with names like "person1_name", "person1_age", "person2_name", and "person2_age". We want to group these fields together based on the common prefix "person" and extract the name and age for each person. The Jolt specification includes a single "shift" operation that uses the wildcard (*) to match fields with the pattern "person*". The "&0" and "&1" symbols are used to refer to the matched value in the output JSON structure.
+
+The Jolt specification for the "shift" operation with wildcard follows this structure:
+```json
+{
+  "operation": "shift",
+  "spec": {
+    "fieldPrefix*": {
+      "field1": "&0",
+      "field2": "&1"
+    }
+  }
+}
+```
+where "fieldPrefix*" represents the common prefix of the fields you want to match, and "field1" and "field2" represent the field names you want to extract or transform. The "&0" and "&1" symbols reference the matched values in the output JSON.
+
+You can use the wildcard in combination with other Jolt operations to perform more complex transformations on fields that share common patterns in their names.
+
+#### 3. @ AtTheRate Wildcard :-
+
+
+
+
+
+
+
 

@@ -714,4 +714,40 @@ Output JSON
 ```
 
 
+## Alternative Of Jolt 
 
+Few alternative of JOLT are:-
+
+1. JSONata: JSONata is a query and transformation language for JSON. It provides a concise and powerful syntax for transforming JSON data. JSONata supports a wide range of operations, including filtering, mapping, grouping, and aggregation.
+
+2. JSONPath: JSONPath is a query language for JSON that allows you to extract data from JSON documents based on a path-like expression. It provides a simple syntax for navigating and filtering JSON structures.
+
+3. jq: jq is a lightweight and flexible command-line tool for parsing, filtering, and transforming JSON data. It has a rich set of built-in functions and operators for manipulating JSON structures. jq is particularly useful for processing JSON data in shell scripts or as part of command-line operations.
+
+4. JMESPath: JMESPath is a query language for JSON data that allows you to extract and transform JSON using a simple and intuitive syntax. It provides a wide range of functions and operators for filtering, projecting, and manipulating JSON structures.
+
+5. Apache NiFi: Apache NiFi is a data integration and processing framework that includes powerful capabilities for working with JSON data. It provides a visual interface for designing and executing data flows, including JSON transformations using a variety of processors and functions.
+
+
+## Demerits of JOLT 
+1. Jolt is not "stream" based, so if you have a very large JSON document to transform you need to have enough memory to hold it.
+2. The transform process will create and discard a lot of objects, so the garbage collector will have work to do.
+
+## Advantages of using JOLT
+There are several advantages to using Jolt for JSON transformations:
+
+1. Declarative Transformation: Jolt allows you to define transformations in a declarative manner using a JSON-based specification. This approach provides a clear separation between the input and output data structures, making it easier to understand and maintain the transformation logic.
+
+2. Wide Range of Transformations: Jolt supports a variety of transformation operations, such as "shift," "modify," "remove," "sort," "concat," and more. This allows you to perform complex transformations, including data restructuring, field manipulation, filtering, sorting, and aggregation, all within a single framework.
+
+3. JSON-centric Approach: Jolt is designed specifically for JSON data transformations. It provides a lightweight and efficient solution tailored to the unique characteristics of JSON, such as its hierarchical structure and flexible data types. This focus on JSON ensures that Jolt can handle complex JSON transformations efficiently and accurately.
+
+4. Ease of Use: Jolt simplifies the process of writing JSON transformations by providing a straightforward syntax and intuitive set of operations. The JSON-based specification is easy to understand, even for non-programmers, and allows for quick development of transformation rules.
+
+5. Wide Language Support: Jolt is implemented in Java but can be used in various programming languages through language-specific libraries or integrations. This enables developers to leverage Jolt's transformation capabilities in their preferred programming language or technology stack.
+
+6. Open Source and Active Community: Jolt is an open-source project with an active community of contributors and users. This means that you can benefit from ongoing improvements, bug fixes, and community support. Additionally, the open-source nature of Jolt allows for customization and extensibility to suit specific requirements.
+
+7. Performance: Jolt is designed to be performant, with optimizations for handling large JSON datasets efficiently. It leverages Java's speed and memory management capabilities to provide fast and scalable JSON transformations.
+
+8. Integration Capabilities: Jolt can be easily integrated into existing data processing pipelines, frameworks, or systems. It supports various input and output formats, including JSON, CSV, Avro, and more, enabling seamless integration with other data processing tools and platforms.

@@ -714,7 +714,18 @@ Output JSON
 ```
 ## Functions In Jolt
 
-In jolt we can use various functions as per our requirements. We can only use functions in mainly two operation they are `modify-overwrite-beta` and `modify-default-beta`
+In jolt we can use various functions as per our requirements. We can only use functions in mainly two operation they are `modify-overwrite-beta` and `modify-default-beta`. 
+
+
+
+### String
+     toLower, toUpper, concat, join, split, substring, trim, leftPad e rightPad
+### Number
+     min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide e divideAndRound
+### Type
+     toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls, squashNulls, size
+### List
+     firstElement, lastElement, elementAt, toList, sort
 
 
 

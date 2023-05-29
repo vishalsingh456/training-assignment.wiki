@@ -716,6 +716,9 @@ Output JSON
 
 In jolt we can use various functions as per our requirements. We can only use functions in mainly two operation they are `modify-overwrite-beta` and `modify-default-beta`. 
 
+Usages
+     
+     "field_name":"=function_name(field)"
 
 
 ### String
@@ -729,7 +732,8 @@ In jolt we can use various functions as per our requirements. We can only use fu
      8. leftPad
      9. rightPad
 
-1. toLower :-
+1. toLower :- This function is used for converting the given string into lower case.
+
 
 
 

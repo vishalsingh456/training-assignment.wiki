@@ -719,7 +719,15 @@ In jolt we can use various functions as per our requirements. We can only use fu
 
 
 ### String
-     toLower, toUpper, concat, join, split, substring, trim, leftPad e rightPad
+     1. toLower
+     2. toUpper
+     3. concat
+     4. join
+     5. split
+     6. substring
+     7. trim
+     8. leftPad
+     9. rightPad
 ### Number
      min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide e divideAndRound
 ### Type

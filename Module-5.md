@@ -729,6 +729,12 @@ In jolt we can use various functions as per our requirements. We can only use fu
      8. leftPad
      9. rightPad
 
+1. toLower :-
+
+
+
+
+
 ### Number
      1.  min
      2.  max
@@ -760,6 +766,7 @@ In jolt we can use various functions as per our requirements. We can only use fu
      3. elementAt
      4. toList
      5. sort
+
 
 
 ## Alternative Of Jolt 

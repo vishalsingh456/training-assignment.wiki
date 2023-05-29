@@ -728,16 +728,38 @@ In jolt we can use various functions as per our requirements. We can only use fu
      7. trim
      8. leftPad
      9. rightPad
+
 ### Number
-     min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide e divideAndRound
+     1.  min
+     2.  max
+     3.  abs
+     4.  avg
+     5.  intSum
+     6.  doubleSum 
+     7.  longSum
+     8.  intSubtract
+     9.  doubleSubtract
+     10. longSubtract
+     11. divide
+     12. divideAndRound
+
+
 ### Type
-     toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls, squashNulls, size
+     1. toInteger
+     2. toDouble
+     3. toLong
+     4. toBoolean
+     5. toString
+     6. recursivelySquashNulls
+     7. squashNulls 
+     8. size
+
 ### List
-     firstElement, lastElement, elementAt, toList, sort
-
-
-
-
+     1. firstElement
+     2. lastElement
+     3. elementAt
+     4. toList
+     5. sort
 
 
 ## Alternative Of Jolt 

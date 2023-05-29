@@ -712,6 +712,13 @@ Output JSON
   }
 }
 ```
+## Functions In Jolt
+
+In jolt we can use various functions as per our requirements. We can only use functions in mainly two operation they are `modify-overwrite-beta` and `modify-default-beta`
+
+
+
+
 
 
 ## Alternative Of Jolt 
